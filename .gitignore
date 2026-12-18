@@ -1,0 +1,6 @@
+*.o
+/pointers_and_bubbles
+/test_bubble_sort
+/test_sanitize
+*.dSYM/
+.DS_Store

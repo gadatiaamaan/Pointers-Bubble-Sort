@@ -1,31 +1,83 @@
-## Bubble Sort with Pointers in C
+# Bubble Sort with Pointers
 
-### Overview
-This C program demonstrates the implementation of the bubble sort algorithm using pointers. The program takes an array of integers and sorts them in ascending order. Throughout the sorting process, the program prints each step to visualize how the array elements are rearranged.
+[![CI](https://github.com/gadatiaamaan/Pointers-Bubble-Sort/actions/workflows/ci.yml/badge.svg)](https://github.com/gadatiaamaan/Pointers-Bubble-Sort/actions/workflows/ci.yml)
 
-### Technologies Used
-- **C Programming Language**: The program is written in C, emphasizing the use of pointers for efficient manipulation of array elements.
-- **Bubble Sort Algorithm**: The bubble sort algorithm is employed to sort the array. This algorithm iterates through the array, comparing adjacent elements and swapping them if they are in the wrong order.
+A bubble sort in C11 that works on any type of data, like the standard library's `qsort`, with a program that shows every swap. It has no dependencies.
 
-### Concepts Demonstrated
-- **Pointers**: The program extensively utilizes pointers to efficiently manipulate array elements. Pointers are passed to functions to modify array values and achieve sorting.
-- **Sorting Algorithms**: The implementation of the bubble sort algorithm demonstrates the concept of sorting arrays in computer science.
-- **Function Prototypes**: The program employs function prototypes to declare functions before they are defined, ensuring proper function usage.
+**The short version:** the [Overview](docs/OVERVIEW.md) covers what it does and how it's built, in two minutes.
 
-### Usage
-- **Compilation**: Compile the program using the provided Makefile by running `make`.
-- **Execution**: After compilation, execute the compiled program by running `./pointers_and_bubbles`.
-- **Output**: The program will display the original array, followed by each step of the sorting process, and finally, the sorted array.
+```
+$ ./pointers_and_bubbles 4 1 3 2
+Before: 4 1 3 2
 
-### Functions Overview
-- **`main()`**: The entry point of the program. Initializes the array, calls sorting functions, and prints the array before and after sorting.
-- **`printValues(const int*)`**: Prints the current state of the array. Called before and after sorting to visualize the sorting process.
-- **`swap(int*, int*)`**: Swaps the values of two integers using pointers. Utilized by the sorting function to rearrange array elements.
-- **`sort(int*)`**: Implements the bubble sort algorithm to sort the array elements in ascending order. Calls the `swap()` function to perform element swaps.
+Pass 1
+  [1 4] 3 2
+  1 [3 4] 2
+  1 3 [2 4]
 
-### Inputs and Outputs
-- **Inputs**: The program does not accept any user inputs. The array to be sorted is pre-defined within the program.
-- **Outputs**: The program outputs each step of the sorting process, displaying the array elements at each iteration. After sorting, the final sorted array is displayed.
+Pass 2
+  1 [2 3] 4
 
-### Conclusion
-This program provides hands-on experience with C-style pointers and the bubble sort algorithm. By visualizing the sorting process, users can better understand how pointers are used to manipulate data efficiently. The program serves as an educational tool for learning about pointers, sorting algorithms, and array manipulation in C programming.
+After:  1 2 3 4
+4 swaps, 6 comparisons
+```
+
+The brackets mark the two items that were just swapped.
+
+## Run it
+
+You need `make` and a C11 compiler.
+
+```sh
+make run        # sort the sample numbers
+make test       # run the tests
+make sanitize   # run the tests with memory and undefined behavior checks
+make leakcheck  # run the tests under Valgrind (Linux)
+```
+
+After `make`, you can sort your own items:
+
+```sh
+./pointers_and_bubbles 10 -5 3         # numbers
+./pointers_and_bubbles -r 10 -5 3      # largest first
+./pointers_and_bubbles -w pear fig     # words
+```
+
+## Use the sort
+
+```c
+#include "bubble_sort.h"
+
+static int compare_ints(const void *left, const void *right) {
+    const int a = *(const int *)left;
+    const int b = *(const int *)right;
+    return (a > b) - (a < b);
+}
+
+int numbers[] = {3, 1, 2};
+bubble_sort(numbers, 3, sizeof *numbers, compare_ints, NULL, NULL);
+```
+
+The last two arguments are a function to call after each swap, and any data it needs. The program uses them to draw the steps.
+
+## How it uses pointers
+
+- **`void *`** accepts an array of any type. The sort is told how many bytes each item takes up.
+- **`unsigned char *`** moves through the array in steps of that size, and swaps items byte by byte.
+- **Function pointers** let the caller decide how items are compared, and what happens after a swap.
+- **Pointers to pointers** sort words without copying them. Only the pointers change places.
+
+## About bubble sort
+
+It compares neighbors and swaps any that are in the wrong order, until none are left. It's easy to follow, but slow for large arrays: on average, the work grows with the square of the size.
+
+This version remembers where the last swap was, because everything after it is already sorted. An array that's already in order takes just one pass. For real work, use `qsort`.
+
+## Files
+
+| File | Contents |
+| --- | --- |
+| `bubble_sort.h`, `bubble_sort.c` | The sort |
+| `pointers_and_bubbles.c` | The program that shows each step |
+| `tests/` | Tests for the sort, and for the program |
+| `algorithm.txt` | The steps, in plain words |

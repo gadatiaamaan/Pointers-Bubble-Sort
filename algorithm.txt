@@ -1,77 +1,52 @@
-main function
-- Goals: 
-  - The goal for this week as a whole is in a way to learn the language of C but also how to deal with pointers and strings along with how they are useful.
-  - In terms of this assignment, the point of this program is to take an int array and sort the values using a bubblesort technique. There are a number of 
-functions used within this program and also pointers were useful when sorting and swaping values.
+bubble_sort function
+- Goals:
+  - To put the items of an array in order by swapping neighbors.
+  - To work with any type of item.
 
 - Input:
-  - There is no input for this program.
-  - An int array is  provided through the starter code which causes there to be no need for an input. 
-  - int and *int are the only data types used within the program.
+  - a pointer to the first item, the number of items, and the size of one item in bytes
+  - a function that compares two items
+  - a function to call after each swap, and data for it. Both are optional.
 
-- Output: 
-  - The output for this function is each step of the array of ints that eventually results in a sorted array of int values
-  - There is a "Before:" line that then shows every step of the way to the array being sorted.
-  - It concludes with a "After:" line that shows the final result of the array.
+- Output:
+  - The array is sorted in place.
+  - It returns the number of passes, comparisons, and swaps.
 
-- Steps: 
-  - Take the starter code and make sure all of the data need is provided so that the program may compile.
-  - Call the printValues function and then the sort fuctions to then print the original array and all of the arrays that form to eventually have a sorted 
-array of values.
-  - Again call the printValues function to print the final sorted array of values.
+- Steps:
+  - Start with the whole array as the unsorted part.
+  - Repeat while the unsorted part has more than one item:
+    - Go through the unsorted part and compare each item with the next one.
+    - If they are in the wrong order, swap them, remember the position, and call the function for swaps.
+    - Make the unsorted part end at the last swap, because everything after it is in order. If there were no swaps, the array is sorted.
 
-printValues function
--Goals:
-  - To print each step of the array of ints that eventually results in a sorted array of int values.
-  - There is a "Before:" line that then shows every step of the way to the array being sorted.
-  - It is then called again when it prints a "After:" line that shows the final result of the array.
+swap_items function
+- Goals:
+  - To switch two items of any type.
 
--Input:
-  - No inputs for the printValues function
+- Input:
+  - a pointer to the first byte of each item, and the size of an item
 
--Output:
-  - This prints each step of the array of ints that eventually results in a sorted array of int values.
-  - There is a "Before:" line that then shows every step of the way to the array being sorted.
-  - It is then called again when it prints a "After:" line that shows the final result of the array.
+- Steps:
+  - Repeat for every byte of the first item:
+    - Store the byte in a temporary variable.
+    - Copy the byte from the second item to the first.
+    - Copy the temporary variable to the second item.
+    - Move both pointers to the next byte.
 
--Steps:
-  - create a counter integer
-  - print the "[" which brackets around the array
-  - go through each value in the array with i and print each value followed by a space
-  - print the "]" which ends the array for each line
-  - create a new line to start the next array sequence 
+main function
+- Goals:
+  - To sort the numbers or words from the command line, and show each step.
 
-swap function
--Goals:
-  - When the value of a number in the array is greater and also stands in a lower spot compared to the value following it, the swap function is called.
-  - This function switches the location of two values within an array.
-  - This function is called from the sort function to that all values are in the correct order.
--Input:
-  - No inputs for the swap function
+- Input:
+  - -w to sort words, and -r to sort in reverse
+  - the items to sort. Without any, it uses 7 3 9 4 6 1 2 8 5.
 
--Output:
-  - There is no output for this function although it does call the printValues function for an output.
+- Output:
+  - a "Before:" line, the array after every swap, and an "After:" line
+  - the number of swaps and comparisons
 
--Steps:
-  - Take the int pointer of x and store it within a temp location
-  - Have the pointer of x take the value of the pointer of y
-  - Have the pointer of y take the value of the temp which used to be the pointer of x
-  - call the printValues function
-
-sort function:
--Goals:
-  - To identify values within the array that are not in the correct order
-  - To call on the swap function to swap numbers that are not in the correct order
-  - Shuffle through all values to ensure all values are in the correct order.
-
--Input:
-  - No inputs for the swap function
-
--Output:
-  - There is no output for this function although it does call on the swap function
-
--Steps:
-  - Identify two counters for the array
-  - create a for loop for for each counter to sort through the array and swap values
-  - compare the values using the counters
-  - call the swap function to swap the location of values that are not in the correct location
+- Steps:
+  - Read the options.
+  - For numbers, turn each item into a whole number, and stop with an error if one isn't valid.
+  - Show the items, sort them, and show them again.
+  - After each swap, show the items with brackets around the two that moved.
